@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI", Tahoma, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+/* CARD */
+.dashboard{
+    background:#fff;
+    width:100%;
+    max-width:430px;
+    border-radius:18px;
+    padding:30px 25px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.25);
+    animation:fadeIn 0.7s ease;
+}
+
+/* HEADER */
+.header{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.avatar{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#667eea,#89f7fe);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    font-size:32px;
+    font-weight:bold;
+    margin:0 auto 10px;
+}
+
+.header h2{
+    color:#333;
+}
+
+.header p{
+    font-size:14px;
+    color:#777;
+}
+
+/* LINKS */
+.nav a{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#f4f6fb;
+    padding:14px 18px;
+    margin:12px 0;
+    border-radius:12px;
+    text-decoration:none;
+    color:#333;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.nav a:hover{
+    background:#667eea;
+    color:#fff;
+    transform:translateX(6px);
+    box-shadow:0 6px 15px rgba(102,126,234,0.4);
+}
+
+.badge{
+    background:#667eea;
+    color:#fff;
+    font-size:12px;
+    padding:4px 10px;
+    border-radius:20px;
+}
+
+.nav a:hover .badge{
+    background:#fff;
+    color:#667eea;
+}
+
+/* LOGOUT */
+.logout{
+    background:#ff5c5c !important;
+    color:#fff !important;
+}
+
+.logout:hover{
+    background:#e04848 !important;
+}
+
+/* ANIMATION */
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+@media(max-width:480px){
+    .avatar{width:70px;height:70px;font-size:28px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <div class="header">
+        <div class="avatar" id="avatar">S</div>
+        <h2 id="studentName">Student Dashboard</h2>
+        <p>Virtual Career Fair Platform</p>
+    </div>
+
+    <div class="nav">
+        <a href="student-companies.html">
+            View Companies
+            <span class="badge">Explore</span>
+        </a>
+
+        <a href="student-profile.html">
+            My Profile
+            <span class="badge">Edit</span>
+        </a>
+
+        <a href="student-applied.html">
+            Applied Jobs
+            <span class="badge" id="jobCount">0</span>
+        </a>
+
+        <a href="homepage.html" class="logout" onclick="logout()">
+            Logout
+            <span>Exit</span>
+        </a>
+    </div>
+
+</div>
+
+<script>
+/* SESSION CHECK */
+if(localStorage.getItem("role") !== "student"){
+    window.location.href = "login.html";
+}
+
+/* LOAD STUDENT DATA */
+const name = localStorage.getItem("studentName") || "Student";
+document.getElementById("studentName").innerText = "Welcome, " + name;
+document.getElementById("avatar").innerText = name.charAt(0).toUpperCase();
+
+/* APPLIED JOB COUNT */
+const applied = localStorage.getItem("appliedJobs") || 0;
+document.getElementById("jobCount").innerText = applied;
+
+/* LOGOUT */
+function logout(){
+    localStorage.clear();
+}
+</script>
+
+</body>
+</html>

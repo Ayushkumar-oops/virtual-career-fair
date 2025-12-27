@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login | Virtual Career Fair</title>
+<link rel="stylesheet" href="./hompage.css">
+</head>
+
+<body class="gradient-body">
+
+<main class="login-container">
+
+<section class="login-card">
+<h1>Virtual Career Fair Platform</h1>
+<p>Select your role to continue</p>
+
+<button class="btn" onclick="loginStudent()">Student Login</button>
+<button class="btn-outline" onclick="loginAdmin()">Admin Login</button>
+
+
+</section>
+</main>
+
+<script>
+/* Student Login */
+function loginStudent() {
+    localStorage.setItem("role", "student");
+    window.location.href = "./student.html";
+}
+
+/* Admin Login */
+function loginAdmin() {
+    localStorage.setItem("role", "admin");
+    window.location.href = "./admin.-login.html";
+}
+</script>
+
+
+</body>
+</html>

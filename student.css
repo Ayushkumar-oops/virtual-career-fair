@@ -1,0 +1,88 @@
+.navbar {
+    background: linear-gradient(
+        to right,
+        #667eea,
+        #764ba2,
+        #89f7fe,
+        #66a6ff,
+        #fbc2eb,
+        #a6c1ee
+    );
+    padding: 20px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dashboard {
+    padding: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.panel {
+    background: linear-gradient(
+        135deg,
+        #ffffff,
+        #f0f4ff,
+        #fde2f3,
+        #e0f7fa,
+        #fff1f1,
+        #fdfbfb
+    );
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.company-card {
+    background: linear-gradient(
+        to right,
+        #fdfbfb,
+        #ebedee,
+        #dbe6f6,
+        #e0f7fa,
+        #fbc8d4,
+        #faaca8
+    );
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 15px;
+}
+
+.btn {
+    background: linear-gradient(
+        90deg,
+        #36d1dc,
+        #5b86e5,
+        #a18cd1,
+        #fbc2eb,
+        #fad0c4,
+        #ffd1ff
+    );
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    color: black;
+}
+
+.btn-outline {
+    border: 2px solid #333;
+    background: transparent;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.online {
+    color: green;
+    font-weight: bold;
+}
+
+.offline {
+    color: red;
+    font-weight: bold;
+}

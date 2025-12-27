@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Login | Virtual Career Fair</title>
+
+<style>
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, sans-serif;
+}
+
+/* ANIMATED BACKGROUND */
+body{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(120deg,#d284aa,#f588c8,#e6b6c5);
+    background-size:400% 400%;
+    animation:bgMove 12s ease infinite;
+}
+
+/* BACKGROUND ANIMATION */
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* LOGIN CARD */
+.card{
+    width:400px;
+    padding:40px;
+    border-radius:22px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(18px);
+    box-shadow:0 30px 60px rgba(0,0,0,0.45);
+    color:white;
+    animation:fadeIn 0.8s ease;
+}
+
+/* FADE */
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+h2{
+    text-align:center;
+    margin-bottom:8px;
+    letter-spacing:1px;
+}
+
+p{
+    text-align:center;
+    font-size:14px;
+    color:#d1d5db;
+    margin-bottom:30px;
+}
+
+/* INPUT GROUP */
+.input-group{
+    position:relative;
+    margin-bottom:22px;
+}
+
+.input-group input{
+    width:100%;
+    padding:14px 12px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,0.3);
+    background:transparent;
+    color:white;
+    font-size:15px;
+    outline:none;
+}
+
+.input-group label{
+    position:absolute;
+    top:50%;
+    left:12px;
+    color:#cbd5f5;
+    font-size:14px;
+    transform:translateY(-50%);
+    pointer-events:none;
+    transition:0.3s ease;
+    background:transparent;
+}
+
+/* FLOATING LABEL */
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label{
+    top:-8px;
+    font-size:12px;
+    background:#1e3a8a;
+    padding:2px 6px;
+    border-radius:6px;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(90deg,#3b82f6,#6366f1);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:10px;
+    transition:0.3s ease;
+}
+
+button:hover{
+    transform:scale(1.05);
+    box-shadow:0 10px 25px rgba(59,130,246,0.6);
+}
+
+/* FOOTER */
+.footer-text{
+    text-align:center;
+    font-size:12px;
+    margin-top:18px;
+    color:#cbd5f5;
+}
+
+/* RESPONSIVE */
+@media(max-width:480px){
+    .card{
+        width:90%;
+        padding:30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Admin Portal</h2>
+    <p>Secure access for administrators only</p>
+
+    <div class="input-group">
+        <input type="email" id="adminEmail" placeholder=" " required>
+        <label>Email Address</label>
+    </div>
+
+    <div class="input-group">
+        <input type="password" id="adminPassword" placeholder=" " required>
+        <label>Password</label>
+    </div>
+
+    <button onclick="adminLogin()">Login</button>
+
+    <div class="footer-text">
+        Virtual Career Fair Platform
+    </div>
+</div>
+
+<script>
+function adminLogin(){
+    const email = document.getElementById("adminEmail").value.trim();
+    const password = document.getElementById("adminPassword").value.trim();
+
+    // Simple validation
+    if(email === "" || password === ""){
+        alert("Please enter email and password");
+        return;
+    }
+
+    // Correct credentials
+    if(email === "admin@vcf.com" && password === "admin123"){
+        localStorage.setItem("adminLoggedIn", "true");
+        window.location.href = "admin-dashboard.html";
+    } else {
+        alert("Invalid Admin Credentials");
+    }
+}
+</script>
+
+
+</body>
+</html>
